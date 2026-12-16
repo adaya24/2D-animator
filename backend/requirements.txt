@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+groq>=1.7,<2
+python-dotenv>=1.0,<2
+redis>=5,<7
+rq>=2,<3
+docker>=7,<8
+boto3>=1.36,<2
+itsdangerous>=2.2,<3
+prometheus-client>=0.21,<1

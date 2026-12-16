@@ -1,0 +1,16 @@
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	@metrics path /api/metrics
+	respond @metrics 404
+
+	handle_path /api/* {
+		reverse_proxy api:8000 {
+			header_up X-Client-IP {remote_host}
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:80
+	}
+}
